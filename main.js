@@ -25,6 +25,40 @@
     { id: "2L3w4rKlRymzODSdKD2VTN", term: "2025-I", note: "once upon a time", artists: ["Kevin Kaarl", "Mac Miller", "Eslabon Armado", "Milky Chance"] },
   ];
 
+  // Screenshots from each repo (assets/projects/<file>.jpg), keyed by project title.
+  const SHOTS = {
+    "SISCOM": [
+      ["siscom-1", "Grafana overview: plot status and agronomic gauges", "Vista general en Grafana: estado de parcelas e indicadores agronómicos"],
+      ["siscom-2", "Per-plot detail with the raw environmental variables", "Detalle por parcela con las variables ambientales"],
+      ["siscom-3", "Node-RED flow computing indicators into InfluxDB", "Flujo de Node-RED que calcula indicadores hacia InfluxDB"],
+    ],
+    "5G in a Box": [
+      ["5g-1", "A phone on the private 5G network running a speed test", "Un celular en la red 5G privada haciendo una prueba de velocidad"],
+      ["5g-2", "BLER vs. SNR for the 29 MCS (LDPC + QAM)", "BLER vs. SNR para los 29 MCS (LDPC + QAM)"],
+      ["5g-3", "Spectrogram of the captured NR carrier", "Espectrograma de la portadora NR capturada"],
+    ],
+    "Fruit Quality Vision": [
+      ["fruit-1", "Segmentation: original photo, background removed, mask", "Segmentación: foto original, fondo removido y máscara"],
+      ["fruit-2", "Pipeline: preprocessing → three models → quality and size", "Pipeline: preprocesamiento → tres modelos → calidad y tamaño"],
+      ["fruit-3", "Confusion matrices on validation, test and external photos", "Matrices de confusión en validación, test y fotos externas"],
+    ],
+    "Reddit Sentiment": [
+      ["reddit-1", "Most frequent words in positive comments", "Palabras más frecuentes en comentarios positivos"],
+      ["reddit-2", "Accuracy and F1 across the five models", "Accuracy y F1 de los cinco modelos"],
+      ["reddit-3", "LSTM training curves", "Curvas de entrenamiento de la LSTM"],
+    ],
+    "ZARU": [
+      ["zaru-1", "Customer view: notification preferences and a live push", "Vista del cliente: preferencias de aviso y un push en vivo"],
+      ["zaru-2", "Admin: notification detail with its fallback channel", "Admin: detalle de una notificación con su canal alterno"],
+    ],
+    "Movi": [
+      ["movi-1", "Movi understanding a free-text case with Gemini", "Movi entendiendo un caso en texto libre con Gemini"],
+      ["movi-2", "Main menu inside Telegram", "Menú principal dentro de Telegram"],
+      ["movi-3", "The iTop service desk receiving the tickets", "La mesa de servicio iTop recibiendo los tickets"],
+    ],
+  };
+  const shotsOf = (p) => (SHOTS[p.title] || []).map(([file, en, es]) => ({ src: `assets/projects/${file}.jpg`, en, es }));
+
   const gh = (repo) => `https://github.com/${repo}`;
   const yt = (id) => `https://youtu.be/${id}`;
 
@@ -342,7 +376,7 @@
           <span class="row__n">${n}</span>
           <span class="row__title">${esc(p.title)}</span>
           <span class="row__tags">${p.cats.map((c) => esc(CATS[c][lang])).join(" / ")}</span>
-          <span class="row__year">${p.year}</span>
+          <span class="row__year">${shotsOf(p).length ? `<i class="row__cam" title="Screenshots"></i>` : ""}${p.year}</span>
           <span class="row__plus" aria-hidden="true"></span>
         </button>
         <div class="row__body" id="p${i}"><div>
@@ -353,10 +387,16 @@
               <ul class="pills">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
               <div class="links">${links}</div>
             </div>
+            ${shotsOf(p).length ? `<div class="shots" aria-label="Screenshots">${shotsOf(p).map((sh, k) => `
+              <button class="shot" type="button" data-p="${i}" data-k="${k}">
+                <img data-src="${sh.src}" alt="${esc(sh[lang])}">
+                <span class="shot__cap mono">${String(k + 1).padStart(2, "0")} — ${esc(sh[lang])}</span>
+              </button>`).join("")}</div>` : ""}
           </div>
         </div></div>
       </li>`;
     }).join("");
+    $$(".row.is-open").forEach(loadShots);
     applyFilter(false);
   }
 
@@ -417,6 +457,55 @@
         </span>
       </a>`).join("");
   }
+
+  function loadShots(row) {
+    $$("img[data-src]", row).forEach((img) => { img.src = img.dataset.src; img.removeAttribute("data-src"); });
+  }
+
+  // Lightbox for project screenshots.
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.hidden = true;
+  box.innerHTML = `
+    <figure class="lightbox__fig"><img alt=""><figcaption class="mono"></figcaption></figure>
+    <button class="lightbox__btn lightbox__prev mono" type="button" aria-label="Previous">←</button>
+    <button class="lightbox__btn lightbox__next mono" type="button" aria-label="Next">→</button>
+    <button class="lightbox__btn lightbox__close mono" type="button" aria-label="Close">✕</button>`;
+  document.body.append(box);
+  let lb = null; // { list, k }
+  function showShot() {
+    const sh = lb.list[lb.k];
+    $("img", box).src = sh.src;
+    $("img", box).alt = sh[lang];
+    $("figcaption", box).textContent = `${String(lb.k + 1).padStart(2, "0")} / ${String(lb.list.length).padStart(2, "0")} — ${sh[lang]}`;
+    $$(".lightbox__prev, .lightbox__next", box).forEach((b) => (b.hidden = lb.list.length < 2));
+  }
+  function openShot(p, k) {
+    lb = { list: shotsOf(PROJECTS[p]), k };
+    showShot();
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+    $(".lightbox__close", box).focus();
+  }
+  function closeShot() {
+    box.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => (box.hidden = true), 300);
+    lb = null;
+  }
+  const step = (d) => { lb.k = (lb.k + d + lb.list.length) % lb.list.length; showShot(); };
+  box.addEventListener("click", (e) => {
+    if (e.target.closest(".lightbox__prev")) step(-1);
+    else if (e.target.closest(".lightbox__next")) step(1);
+    else if (!e.target.closest(".lightbox__fig img")) closeShot();
+  });
+  addEventListener("keydown", (e) => {
+    if (!lb) return;
+    if (e.key === "Escape") closeShot();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
 
   // Photo deck: the top photo slides off and goes to the back of the pile.
   function initDeck() {
@@ -584,6 +673,8 @@
 
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-back]")) { choose(null); return; }
+    const shot = e.target.closest(".shot");
+    if (shot) { openShot(+shot.dataset.p, +shot.dataset.k); return; }
     const pick = e.target.closest(".cat, .chip");
     if (pick) { choose(pick.dataset.filter); return; }
     const head = e.target.closest(".row__head");
@@ -591,6 +682,7 @@
       const row = head.parentElement;
       const open = row.classList.toggle("is-open");
       head.setAttribute("aria-expanded", open);
+      if (open) loadShots(row);
     }
   });
 
