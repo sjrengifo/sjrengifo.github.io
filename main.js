@@ -10,6 +10,21 @@
     net:  { en: "Networks & IoT", es: "Redes e IoT" },
   };
 
+  const CAT_INFO = {
+    all:  { en: "Everything, from first-year Java to 5G cores.", es: "Todo, desde el Java de primer año hasta cores 5G." },
+    java: { en: "Backends, distributed systems and data structures.", es: "Backends, sistemas distribuidos y estructuras de datos." },
+    web:  { en: "Products people tap, click and track in real time.", es: "Productos que la gente toca, clica y sigue en tiempo real." },
+    data: { en: "Vision, language and prediction — models that ship.", es: "Visión, lenguaje y predicción — modelos que se despliegan." },
+    net:  { en: "Cores, VLANs, IPv6 and sensors on the wire.", es: "Cores, VLANs, IPv6 y sensores en la red." },
+  };
+
+  const PLAYLISTS = [
+    { id: "1cwnHVVGEemgPGCLBHrLW3", term: "2026-II", note: "just a common guy", artists: ["Cris MJ", "Frah Quintale", "Eslabon Armado", "a6el"] },
+    { id: "0tgAT1XrLpFjZerXohOFcx", term: "2026-I", note: "red malboro", artists: ["TheFrenchKris", "Milo j", "Alvaro Diaz", "Travis Scott"] },
+    { id: "2nVT1lZJpmFnAneOQWAxN7", term: "2025-II", note: "no man's land", artists: ["Zartmann", "ENNIO", "Mac Miller", "Kevin Kaarl"] },
+    { id: "2L3w4rKlRymzODSdKD2VTN", term: "2025-I", note: "once upon a time", artists: ["Kevin Kaarl", "Mac Miller", "Eslabon Armado", "Milky Chance"] },
+  ];
+
   const gh = (repo) => `https://github.com/${repo}`;
   const yt = (id) => `https://youtu.be/${id}`;
 
@@ -226,7 +241,8 @@
       "hero.m1k": "Studying", "hero.m1v": "Software Eng. + Telematics Eng.", "hero.m2k": "At", "hero.m3k": "Projects",
       "hero.scroll": "scroll ↓",
       "work.title": "Selected work",
-      "work.note": "University projects, solo and with teammates. Click a row to open it.",
+      "work.note": "University projects, solo and with teammates. Pick a field to open its projects.",
+      "work.back": "← Fields", "work.open": "Open", "work.projects": "projects",
       "lab.title": "In the lab",
       "lab.note": "Personal products I'm building. The code is private — but here's what they do.",
       "about.title": "About",
@@ -236,8 +252,9 @@
       "foot.cta": "Let's build <em>something</em>",
       "foot.small": "Made in Cali.",
       "about.musicLabel": "Off the clock",
-      "about.music": "Music is the other half of my day — it's even why I'm building <em>Beat It</em>. See what's on repeat.",
-      all: "All", private: "Private", team: "Team", course: "Course", live: "Live ↗",
+      "about.music": "One playlist <em>per semester.</em> The soundtrack behind every project above.",
+      "about.musicCta": "Full profile on Spotify ↗", "about.shuffle": "tap to shuffle", "about.play": "Play on Spotify",
+      all: "Everything", private: "Private", team: "Team", course: "Course", live: "Live ↗",
     },
     es: {
       "nav.work": "Proyectos", "nav.lab": "Lab", "nav.about": "Sobre mí",
@@ -246,7 +263,8 @@
       "hero.m1k": "Estudio", "hero.m1v": "Ing. de Software + Ing. Telemática", "hero.m2k": "En", "hero.m3k": "Proyectos",
       "hero.scroll": "baja ↓",
       "work.title": "Proyectos",
-      "work.note": "Proyectos universitarios, individuales y en equipo. Haz clic en una fila para abrirla.",
+      "work.note": "Proyectos universitarios, individuales y en equipo. Elige un área para ver sus proyectos.",
+      "work.back": "← Áreas", "work.open": "Abrir", "work.projects": "proyectos",
       "lab.title": "En el lab",
       "lab.note": "Productos personales que estoy construyendo. El código es privado — pero esto es lo que hacen.",
       "about.title": "Sobre mí",
@@ -256,8 +274,9 @@
       "foot.cta": "Construyamos <em>algo</em>",
       "foot.small": "Hecho en Cali.",
       "about.musicLabel": "Fuera del código",
-      "about.music": "La música es la otra mitad de mi día — por algo estoy construyendo <em>Beat It</em>. Mira lo que tengo en repetición.",
-      all: "Todos", private: "Privado", team: "Equipo", course: "Curso", live: "En vivo ↗",
+      "about.music": "Una playlist <em>por semestre.</em> La banda sonora detrás de cada proyecto de arriba.",
+      "about.musicCta": "Perfil completo en Spotify ↗", "about.shuffle": "toca para barajar", "about.play": "Escuchar en Spotify",
+      all: "Todo", private: "Privado", team: "Equipo", course: "Curso", live: "En vivo ↗",
     },
   };
 
@@ -272,7 +291,7 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
   };
   let lang = store.get("lang") || "en";
-  let filter = "all";
+  let filter = null; // null = showing the field picker
   if (store.get("theme") === "dark") root.dataset.theme = "dark";
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -282,13 +301,31 @@
 
   /* ================= RENDER ================= */
 
+  const catName = (k) => (k === "all" ? t("all") : CATS[k][lang]);
+  const inCat = (p, k) => k === "all" || p.cats.includes(k);
+
+  function renderCats() {
+    const keys = [...Object.keys(CATS), "all"];
+    $(".cats").innerHTML = keys.map((k, i) => {
+      const list = PROJECTS.filter((p) => inCat(p, k));
+      return `
+      <button class="cat${k === "all" ? " cat--all" : ""}" data-filter="${k}" style="--i:${i}">
+        <span class="cat__top mono"><span>${String(i + 1).padStart(2, "0")}</span><span>${esc(t("work.open"))} →</span></span>
+        <span class="cat__count">${String(list.length).padStart(2, "0")}</span>
+        <span class="cat__name">${esc(catName(k))}</span>
+        <span class="cat__info">${esc(CAT_INFO[k][lang])}</span>
+        <span class="cat__list mono"><span>${list.map((p) => esc(p.title)).join(" · ")} · </span><span aria-hidden="true">${list.map((p) => esc(p.title)).join(" · ")} · </span></span>
+      </button>`;
+    }).join("");
+  }
+
   function renderFilters() {
     const counts = { all: PROJECTS.length };
     PROJECTS.forEach((p) => p.cats.forEach((c) => (counts[c] = (counts[c] || 0) + 1)));
-    const keys = ["all", ...Object.keys(CATS)];
-    $(".filters").innerHTML = keys.map((k) => `
+    const keys = [...Object.keys(CATS), "all"];
+    $(".filters").innerHTML = `<button class="chip chip--back" data-back>${esc(t("work.back"))}</button>` + keys.map((k) => `
       <button class="chip" role="tab" data-filter="${k}" aria-selected="${k === filter}">
-        ${esc(k === "all" ? t("all") : CATS[k][lang])}<sup>${counts[k] || 0}</sup>
+        ${esc(catName(k))}<sup>${counts[k] || 0}</sup>
       </button>`).join("");
   }
 
@@ -343,17 +380,71 @@
   }
 
   function applyFilter(animate = true) {
+    $(".work").classList.toggle("is-browsing", !!filter);
+    $$(".chip[data-filter]").forEach((c) => c.setAttribute("aria-selected", c.dataset.filter === filter));
+    let shown = 0;
     $$(".row").forEach((row) => {
-      const show = filter === "all" || row.dataset.cats.split(" ").includes(filter);
-      if (!animate) { row.classList.toggle("is-hidden", !show); return; }
-      if (show) {
-        row.classList.remove("is-hidden");
+      const show = !!filter && (filter === "all" || row.dataset.cats.split(" ").includes(filter));
+      row.classList.toggle("is-hidden", !show);
+      if (!show) { row.classList.remove("is-open"); return; }
+      row.style.setProperty("--d", `${Math.min(shown++, 10) * 45}ms`);
+      if (animate) {
         row.classList.add("is-dim");
         requestAnimationFrame(() => requestAnimationFrame(() => row.classList.remove("is-dim")));
-      } else {
-        row.classList.add("is-hidden");
       }
     });
+  }
+
+  function choose(next) {
+    filter = next;
+    applyFilter();
+    const target = filter ? $(".filters") : $(".work");
+    const y = target.getBoundingClientRect().top + scrollY - 70;
+    if (Math.abs(y - scrollY) > 40) scrollTo({ top: y, behavior: "smooth" });
+  }
+
+  function renderCrate() {
+    $(".crate").innerHTML = PLAYLISTS.map((p, i) => `
+      <a class="record" href="https://open.spotify.com/playlist/${p.id}" target="_blank" rel="noopener" style="--i:${i}" aria-label="${esc(t("about.play"))}: ${esc(p.term)} — ${esc(p.note)}">
+        <span class="record__stage">
+          <span class="record__disc" style="--cover:url(assets/music/${p.id}.jpg)" aria-hidden="true"></span>
+          <span class="record__sleeve"><img src="assets/music/${p.id}.jpg" alt="" width="640" height="640" loading="lazy"></span>
+        </span>
+        <span class="record__meta">
+          <span class="record__term">${esc(p.term)}</span>
+          <span class="record__note">${esc(p.note)}</span>
+          <span class="record__artists mono">${p.artists.map(esc).join(" · ")}</span>
+        </span>
+      </a>`).join("");
+  }
+
+  // Photo deck: the top photo slides off and goes to the back of the pile.
+  function initDeck() {
+    const deck = $(".deck");
+    const cards = $$("img", deck);
+    let order = cards.map((_, i) => i), timer, hover = false, visible = false;
+    const paint = () => {
+      order.forEach((c, pos) => (cards[c].dataset.pos = pos));
+      $(".deck__n").textContent = String(order[0] + 1).padStart(2, "0");
+    };
+    const next = () => {
+      const top = cards[order[0]];
+      top.classList.add("is-leaving");
+      setTimeout(() => {
+        top.classList.remove("is-leaving");
+        order.push(order.shift());
+        paint();
+      }, 380);
+    };
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tick = () => { if (visible && !hover && !document.hidden) next(); };
+    const restart = () => { clearInterval(timer); if (!reduced) timer = setInterval(tick, 4200); };
+    deck.addEventListener("click", () => { next(); restart(); });
+    deck.addEventListener("pointerenter", () => (hover = true));
+    deck.addEventListener("pointerleave", () => (hover = false));
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(deck);
+    paint();
+    restart();
   }
 
   /* ================= I18N ================= */
@@ -368,9 +459,11 @@
       else el.textContent = text;
     });
     $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+    renderCats();
     renderFilters();
     renderIndex();
     renderLab();
+    renderCrate();
   }
 
   /* ================= EFFECTS ================= */
@@ -490,13 +583,9 @@
   /* ================= EVENTS ================= */
 
   document.addEventListener("click", (e) => {
-    const chip = e.target.closest(".chip");
-    if (chip) {
-      filter = chip.dataset.filter;
-      $$(".chip").forEach((c) => c.setAttribute("aria-selected", c === chip));
-      applyFilter();
-      return;
-    }
+    if (e.target.closest("[data-back]")) { choose(null); return; }
+    const pick = e.target.closest(".cat, .chip");
+    if (pick) { choose(pick.dataset.filter); return; }
     const head = e.target.closest(".row__head");
     if (head) {
       const row = head.parentElement;
@@ -516,10 +605,11 @@
 
   $(".year").textContent = new Date().getFullYear();
   $(".count-all").textContent = PROJECTS.length + LAB.length;
-  $$(".section-head, .about__body > *, .foot__cta").forEach((el) => el.classList.add("reveal"));
+  $$(".section-head, .about__body > *, .foot__cta, .cats").forEach((el) => el.classList.add("reveal"));
   renderTicker();
   setLang(lang, false);
   initField();
   initCursor();
   initStretch();
+  initDeck();
 })();

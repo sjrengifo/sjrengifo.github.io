@@ -71,9 +71,10 @@
       <div class="section-head">
         <span class="mono section-head__n">01</span>
         <h2 class="scramble" data-i18n="work.title">Selected work</h2>
-        <p class="section-head__note" data-i18n="work.note">University projects, solo and with teammates. Click a row to open it.</p>
+        <p class="section-head__note" data-i18n="work.note">University projects, solo and with teammates. Pick a field to open its projects.</p>
       </div>
 
+      <div class="cats"></div>
       <div class="filters mono" role="tablist" aria-label="Filter projects"></div>
 
       <ol class="index"></ol>
@@ -96,19 +97,27 @@
         <h2 class="scramble" data-i18n="about.title">About</h2>
       </div>
       <div class="about__body">
+        <div class="about__intro">
         <p class="about__big" data-i18n-html="about.big">I'm Samuel, a Colombian student pursuing a <em>double degree</em> in Software Engineering and Telematics Engineering at Universidad ICESI.</p>
+        <button class="deck" type="button" aria-label="Shuffle photos">
+          <img src="assets/about-1.jpg" alt="Childhood photo in Queens, New York" width="800" height="960" loading="lazy">
+          <img src="assets/about-2.jpg" alt="Lying in a cardboard box with two dogs" width="800" height="960" loading="lazy">
+          <img src="assets/about-3.jpg" alt="With friends around a table" width="800" height="960" loading="lazy">
+          <span class="deck__hint mono"><span class="deck__n">01</span>/03 · <span data-i18n="about.shuffle">tap to shuffle</span></span>
+        </button>
+        </div>
         <div class="about__cols">
           <p data-i18n="about.p1">On one side I build full-stack products — Spring Boot and NestJS backends, React and Flutter clients, cloud deployments. On the other, I configure the networks they run on: 5G cores, VLANs, IPv6, DNS, firewalls and IoT pipelines.</p>
           <p data-i18n="about.p2">I like the point where both meet: data leaving a sensor, crossing a network and becoming a decision on a screen. I also enjoy applied ML, from computer vision to NLP.</p>
         </div>
-        <a class="music" href="https://open.spotify.com/user/qjtotslt3wb225tqohysk06yu" target="_blank" rel="noopener">
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="music__text">
+        <div class="music">
+          <div class="music__head">
             <span class="mono music__label" data-i18n="about.musicLabel">Off the clock</span>
-            <span class="music__line" data-i18n-html="about.music">Music is the other half of my day — it's even why I'm building <em>Beat It</em>. See what's on repeat.</span>
-          </span>
-          <span class="mono music__cta">Spotify ↗</span>
-        </a>
+            <p class="music__line" data-i18n-html="about.music">One playlist <em>per semester.</em> The soundtrack behind every project above.</p>
+            <a class="mono music__cta" href="https://open.spotify.com/user/qjtotslt3wb225tqohysk06yu" target="_blank" rel="noopener" data-i18n="about.musicCta">Full profile on Spotify ↗</a>
+          </div>
+          <div class="crate"></div>
+        </div>
         <ul class="stack mono">
           <li>Java · Spring Boot</li><li>TypeScript · React · Next.js</li><li>NestJS · Node.js</li><li>Flutter · Dart</li>
           <li>Python · scikit-learn · TensorFlow</li><li>PostgreSQL · MongoDB</li><li>Docker · AWS</li><li>Linux · nftables · IPv6</li><li>MQTT · 5G · Ansible</li>
