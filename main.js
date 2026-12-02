@@ -48,8 +48,9 @@
       ["reddit-3", "LSTM training curves", "Curvas de entrenamiento de la LSTM"],
     ],
     "ZARU": [
-      ["zaru-1", "Customer view: notification preferences and a live push", "Vista del cliente: preferencias de aviso y un push en vivo"],
-      ["zaru-2", "Admin: notification detail with its fallback channel", "Admin: detalle de una notificación con su canal alterno"],
+      ["zaru-a", "Live operations dashboard: every vehicle grouped by wash stage", "Dashboard operativo en vivo: cada vehículo agrupado por etapa del lavado"],
+      ["zaru-b", "Per-location branding with a live preview of the customer view", "Branding por sede con vista previa en vivo de lo que ve el cliente"],
+      ["zaru-c", "Admin entry: \"every car, on time and spotless\"", "Entrada del panel: \"cada carro, a tiempo y reluciente\""],
     ],
     "Movi": [
       ["movi-1", "Movi understanding a free-text case with Gemini", "Movi entendiendo un caso en texto libre con Gemini"],
