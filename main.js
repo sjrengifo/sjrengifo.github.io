@@ -149,7 +149,7 @@
       en: "Regression and classification on historical production data from a Colombian sugar mill: predicts tonnes of cane per hectare and sucrose content, and classifies plots into high / medium / low performance tiers, with explicit handling of data leakage.",
       es: "Regresión y clasificación sobre datos históricos de producción de un ingenio azucarero colombiano: predice toneladas de caña por hectárea y contenido de sacarosa, y clasifica las suertes en niveles alto / medio / bajo, con manejo explícito de fuga de datos.",
       stack: ["Python", "pandas", "scikit-learn", "Jupyter"],
-      links: [{ en: "Code private — mill's proprietary data", es: "Código privado — datos propios del ingenio", url: null }],
+      links: [{ en: "Code", es: "Código", url: gh("sjrengifo/sugar-industry-predictive-analytics") }],
     },
     {
       title: "Domora", year: 2026, cats: ["web"],
@@ -221,7 +221,6 @@
   const I18N = {
     en: {
       "nav.work": "Work", "nav.lab": "Lab", "nav.about": "About",
-      "hero.kicker": "Cali, Colombia — online",
       "hero.lede": "Software that talks to networks, <em>and networks that run software.</em>",
       "hero.ring": "SOFTWARE ENGINEERING ✦ TELEMATICS ENGINEERING ✦ UNIVERSIDAD ICESI ✦ ",
       "hero.m1k": "Studying", "hero.m1v": "Software Eng. + Telematics Eng.", "hero.m2k": "At", "hero.m3k": "Projects",
@@ -235,12 +234,13 @@
       "about.p1": "On one side I build full-stack products — Spring Boot and NestJS backends, React and Flutter clients, cloud deployments. On the other, I configure the networks they run on: 5G cores, VLANs, IPv6, DNS, firewalls and IoT pipelines.",
       "about.p2": "I like the point where both meet: data leaving a sensor, crossing a network and becoming a decision on a screen. I also enjoy applied ML, from computer vision to NLP.",
       "foot.cta": "Let's build <em>something</em>",
-      "foot.small": "Made in Cali, black on white.",
+      "foot.small": "Made in Cali.",
+      "about.musicLabel": "Off the clock",
+      "about.music": "Music is the other half of my day — it's even why I'm building <em>Beat It</em>. See what's on repeat.",
       all: "All", private: "Private", team: "Team", course: "Course", live: "Live ↗",
     },
     es: {
       "nav.work": "Proyectos", "nav.lab": "Lab", "nav.about": "Sobre mí",
-      "hero.kicker": "Cali, Colombia — en línea",
       "hero.lede": "Software que habla con redes, <em>y redes que corren software.</em>",
       "hero.ring": "INGENIERÍA DE SOFTWARE ✦ INGENIERÍA TELEMÁTICA ✦ UNIVERSIDAD ICESI ✦ ",
       "hero.m1k": "Estudio", "hero.m1v": "Ing. de Software + Ing. Telemática", "hero.m2k": "En", "hero.m3k": "Proyectos",
@@ -254,7 +254,9 @@
       "about.p1": "Por un lado construyo productos full-stack — backends en Spring Boot y NestJS, clientes en React y Flutter, despliegues en la nube. Por el otro, configuro las redes donde corren: cores 5G, VLANs, IPv6, DNS, firewalls y pipelines IoT.",
       "about.p2": "Me gusta el punto donde ambos se encuentran: un dato que sale de un sensor, cruza una red y se vuelve una decisión en una pantalla. También disfruto el ML aplicado, de visión por computador a NLP.",
       "foot.cta": "Construyamos <em>algo</em>",
-      "foot.small": "Hecho en Cali, negro sobre blanco.",
+      "foot.small": "Hecho en Cali.",
+      "about.musicLabel": "Fuera del código",
+      "about.music": "La música es la otra mitad de mi día — por algo estoy construyendo <em>Beat It</em>. Mira lo que tengo en repetición.",
       all: "Todos", private: "Privado", team: "Equipo", course: "Curso", live: "En vivo ↗",
     },
   };
