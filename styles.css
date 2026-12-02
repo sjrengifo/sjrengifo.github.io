@@ -274,11 +274,12 @@ section { scroll-margin-top: 60px; }
 .lightbox__prev { left: clamp(10px, 2vw, 28px); top: 50%; translate: 0 -50%; }
 .lightbox__next { right: clamp(10px, 2vw, 28px); top: 50%; translate: 0 -50%; }
 .lightbox__close { right: clamp(10px, 2vw, 28px); top: 16px; }
-.lightbox [hidden] { display: none; }
+.lightbox[hidden], .lightbox [hidden] { display: none; }
 
 /* ---------- lab ---------- */
 .lab { background: var(--ink); color: var(--paper); margin-top: 120px; padding-bottom: var(--gutter); }
 .lab .section-head__note { color: color-mix(in srgb, var(--paper) 60%, transparent); }
+.lab .section-head__note a { color: var(--paper); text-underline-offset: 3px; }
 .lab__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; margin: 0 var(--gutter); background: color-mix(in srgb, var(--paper) 30%, transparent); border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); }
 .card { background: var(--ink); padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 340px; position: relative; overflow: hidden; }
 .card__top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }

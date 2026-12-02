@@ -237,12 +237,24 @@
 
   const LAB = [
     {
+      title: "Beat It", status: { en: "Coming to the App Store", es: "Próximamente en App Store" }, progress: 85,
+      tag: { en: "Hear 5 seconds. Name the hit.", es: "Escucha 5 segundos. Adivina el hit." },
+      en: "Party game for guessing songs with friends on one phone: 2 to 12 players, music from Top Colombia, your artists, albums, genres or decades, and Easy (4 options) or Hard (search it yourself) modes — the faster you answer, the more points. Published by RENGI S.A.S.",
+      es: "Juego de fiesta para adivinar canciones con amigos en un solo celular: de 2 a 12 jugadores, música de Top Colombia, tus artistas, álbumes, géneros o décadas, y modos Fácil (4 opciones) o Difícil (búscala tú) — entre más rápido, más puntos. Publicado por RENGI S.A.S.",
+      stack: ["Flutter", "Riverpod", "Clean architecture", "Deezer API"],
+      links: [
+        { en: "Website ↗", es: "Sitio web ↗", url: "https://sjrengifo.github.io/beatit-site/" },
+        { en: "Demo video ↗", es: "Video demo ↗", url: "https://sjrengifo.github.io/beatit-site/#demo" },
+        { en: "RENGI S.A.S. ↗", es: "RENGI S.A.S. ↗", url: "https://rengisas.com" },
+      ],
+    },
+    {
       title: "Naboris", status: { en: "Live pilot", es: "Piloto en vivo" }, progress: 70,
       tag: { en: "Cattle, weighed in seconds.", es: "Ganado pesado en segundos." },
       en: "Livestock identification and weighing for ranches: replaces hot-iron marks, paper notes and uncalibrated scales with a digital flow that auto-generates reports and sale invoices. First client: a ranch near Yopal, Casanare.",
       es: "Identificación y pesaje de ganado para fincas: reemplaza la marca con hierro, el papel y la báscula sin calibrar por un flujo digital que genera reportes y facturas de venta. Primer cliente: una finca cerca de Yopal, Casanare.",
       stack: ["NestJS", "Prisma", "PostgreSQL RLS", "Next.js 16"],
-      live: "https://naboris-web.vercel.app",
+      links: [{ en: "Live ↗", es: "En vivo ↗", url: "https://naboris-web.vercel.app" }],
     },
     {
       title: "TapTab", status: { en: "Phase 1 done", es: "Fase 1 lista" }, progress: 45,
@@ -258,13 +270,6 @@
       es: "Carpooling universitario en Cali: conecta estudiantes que comparten trayecto hacia la universidad, con registro verificado y pagos dentro de la app.",
       stack: ["Flutter", "Kotlin · Spring Boot", "AWS", "Wompi"],
     },
-    {
-      title: "Beat It", status: { en: "MVP", es: "MVP" }, progress: 55,
-      tag: { en: "Name that song before your friends do.", es: "Adivina la canción antes que tus amigos." },
-      en: "Pass-and-play music guessing party game: hear a few seconds of a hit and name it first. Real catalog previews, 1 to 12 players, fuzzy answer matching.",
-      es: "Juego musical de fiesta para pasarse el celular: escucha unos segundos de un hit y adivínalo primero. Catálogo real, de 1 a 12 jugadores y validación flexible de respuestas.",
-      stack: ["Flutter", "Riverpod", "Clean architecture", "Deezer API"],
-    },
   ];
 
   const I18N = {
@@ -278,7 +283,7 @@
       "work.note": "University projects, solo and with teammates. Pick a field to open its projects.",
       "work.back": "← Fields", "work.open": "Open", "work.projects": "projects",
       "lab.title": "In the lab",
-      "lab.note": "Personal products I'm building. The code is private — but here's what they do.",
+      "lab.note": "Personal products I'm building, some under my software studio <a href=\"https://rengisas.com\" target=\"_blank\" rel=\"noopener\">RENGI S.A.S.</a> The code is private — but here's what they do.",
       "about.title": "About",
       "about.big": "I'm Samuel, a Colombian student pursuing a <em>double degree</em> in Software Engineering and Telematics Engineering at Universidad ICESI.",
       "about.p1": "On one side I build full-stack products — Spring Boot and NestJS backends, React and Flutter clients, cloud deployments. On the other, I configure the networks they run on: 5G cores, VLANs, IPv6, DNS, firewalls and IoT pipelines.",
@@ -288,7 +293,7 @@
       "about.musicLabel": "Off the clock",
       "about.music": "One playlist <em>per semester.</em> The soundtrack behind every project above.",
       "about.musicCta": "Full profile on Spotify ↗", "about.shuffle": "tap to shuffle", "about.play": "Play on Spotify",
-      all: "Everything", private: "Private", team: "Team", course: "Course", live: "Live ↗",
+      all: "Everything", private: "Private", team: "Team", course: "Course",
     },
     es: {
       "nav.work": "Proyectos", "nav.lab": "Lab", "nav.about": "Sobre mí",
@@ -300,7 +305,7 @@
       "work.note": "Proyectos universitarios, individuales y en equipo. Elige un área para ver sus proyectos.",
       "work.back": "← Áreas", "work.open": "Abrir", "work.projects": "proyectos",
       "lab.title": "En el lab",
-      "lab.note": "Productos personales que estoy construyendo. El código es privado — pero esto es lo que hacen.",
+      "lab.note": "Productos personales que estoy construyendo, algunos bajo mi estudio de software <a href=\"https://rengisas.com\" target=\"_blank\" rel=\"noopener\">RENGI S.A.S.</a> El código es privado — pero esto es lo que hacen.",
       "about.title": "Sobre mí",
       "about.big": "Soy Samuel, estudiante colombiano de <em>doble titulación</em> en Ingeniería de Software e Ingeniería Telemática en la Universidad ICESI.",
       "about.p1": "Por un lado construyo productos full-stack — backends en Spring Boot y NestJS, clientes en React y Flutter, despliegues en la nube. Por el otro, configuro las redes donde corren: cores 5G, VLANs, IPv6, DNS, firewalls y pipelines IoT.",
@@ -310,7 +315,7 @@
       "about.musicLabel": "Fuera del código",
       "about.music": "Una playlist <em>por semestre.</em> La banda sonora detrás de cada proyecto de arriba.",
       "about.musicCta": "Perfil completo en Spotify ↗", "about.shuffle": "toca para barajar", "about.play": "Escuchar en Spotify",
-      all: "Todo", private: "Privado", team: "Equipo", course: "Curso", live: "En vivo ↗",
+      all: "Todo", private: "Privado", team: "Equipo", course: "Curso",
     },
   };
 
@@ -408,7 +413,7 @@
         <p class="card__tag">${esc(p.tag[lang])}</p>
         <p class="card__desc">${esc(p[lang])}</p>
         <ul class="pills">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-        ${p.live ? `<div class="links"><a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(t("live"))}</a></div>` : ""}
+        ${p.links ? `<div class="links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l[lang])}</a>`).join("")}</div>` : ""}
         <span class="card__bar" style="--p:${p.progress}%" aria-hidden="true"></span>
       </article>`).join("");
     observeReveals();
